@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Incremental work from qutrit batteries},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}STATISTICAL MECHANICS \quad / \quad QUANTUM WORK}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ph}{\varphi}
+\newcommand{\V}{\mathcal V}
+\newcommand{\K}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\begin{document}
+{\huge\bfseries\color{ink}Incremental work from qutrit batteries\par}
+{\large\color{green}Can the excess over the thermodynamic slope be averaged?\par}
+Xinglang Zhang \quad Independent Researcher\hfill Zhiqing Cui \quad HKUST
+
+\subt{1 \quad A marginal return}
+Take $\ph=(1+\sqrt5)/2$ and a three-level cell
+\[
+ H=\operatorname{diag}(0,1,\ph),\qquad
+ \rho=\tfrac12\operatorname{diag}(1,1,0).
+\]
+With $H_n$ the sum over $n$ independent copies, define the maximum extractable mean work by
+\[
+ W_n=n/2-\min_U\Tr(H_n U\rho^{\otimes n}U^\dagger).
+\]
+Any collective unitary is allowed via cyclic driving. There is no bath, catalyst or other ancillary system.
+
+Let $X$ take the values $0,1,\ph$ with respective Gibbs probabilities $p_0,p_1,p_2$ at inverse temperature $\beta>0$ chosen to give entropy $\log 2$. Existence and uniqueness follow from strict decrease of the entropy from $\log3$ to zero. Write $e=\E X$ and $w=1/2-e$. By Alicki and Fannes \cite{AF} the work per cell tends to $w$. Consider the marginal excess
+\[
+ D_n=W_{n+1}-W_n-w,\qquad R_N=\sum_{n=1}^N (D_n)_+.
+\]
+Each term compares optima at two ensemble sizes. The sum $R_N$ describes a series of separate comparisons.
+
+\textbf{Question.} Does $R_N/\log N$ converge to a strictly positive finite limit?
+
+\subt{Partial results for review}
+We prove $D_n=O(1/n)$, with $nD_n$ exceeding a fixed positive constant for a positive fraction of the sizes in infinitely many multiplicative intervals. In particular $R_N\to\infty$ and $R_N=O(\log N)$. Both signs occur infinitely often.
+
+A Fourier expansion gives an explicit continuous function $B$ on a two-dimensional torus. The open question reduces to positivity and convergence of a single orbit average of $B$. We prove the limiting law if that orbit is equidistributed. Our equidistribution proof for a different, faster phase does not establish this hypothesis.
+\page{2 \quad The energy of the lowest $2^n$ states}
+Let $P_n$ be the minimum final energy. The initial state is maximally mixed on a $2^n$-dimensional subspace. Rearrangement gives $P_n$ as the average of the lowest $2^n$ energies, counting multiplicity. Consequently with $s$ running over the full energy list,
+\[
+ P_n=\max_{a\in\R}\left[a-2^{-n}\sum_s(a-s)_+\right].
+\]
+The slopes on either side of the $2^n$-th energy bracket zero. The formula includes a partially filled degenerate level.
+
+Set $\ell_n=P_n-ne=nw-W_n$. Let $S_n$ be a sum of $n$ independent copies of $X$, and $g(t)=t_+\exp(-\beta t)$. Since $\log Z+\beta e=\log 2$ with $Z=1+\ee^{-\beta}+\ee^{-\beta\ph}$, taking $a=ne+y$ gives the exact identity
+\[
+ \ell_n=\max_y\{y-\ee^{\beta y} H_n^\circ(y)\},\qquad
+ H_n^\circ(y)=\E g(y+ne-S_n).
+ \tag{1}
+\]
+The objective is concave. The power of the positive part matters because its exponentially weighted Fourier transform decays quadratically.
+
+\subt{Notation for the smooth terms}
+Put $V=\Var X$, $\kappa_3=\E(X-e)^3$, $\kappa_4=\E(X-e)^4-3V^2$ and
+\[
+ \tau=\frac{p_0p_1p_2}{V},\qquad
+ d_n=\beta^{-1}\log\!\left(\beta\sqrt{2\pi n V}\right).
+\]
+For $T$ normal with mean zero and variance $1/V$, define the quadratic
+\[
+ A(y)=\E\left[-\frac{T^2}{\beta^2}
+ +\frac{\kappa_4 T^4}{24}
+ -\frac12\left((y-2/\beta)T+\kappa_3 T^3/6\right)^2\right].
+\]
+The small-frequency calculation below gives the smooth approximation
+\[
+ d_n-\frac1\beta-\frac{A(d_n)}{\beta n}
+\]
+to $\ell_n$. To resolve the sign of $D_n=\ell_n-\ell_{n+1}$ we also need the oscillatory term of order $1/n$. Its frequencies come from pairs of integers for which $k\ph$ approaches an integer $m$ on the scale $n^{-1/2}$.
+\page{3 \quad Resonances at the Fibonacci scale}
+Use Fibonacci numbers $F_0=0,F_1=1,F_{j+2}=F_j+F_{j+1}$. Let $j\to\infty$ with
+\[
+ \lambda=n/F_j^2
+\]
+in a fixed compact subinterval of $(0,\infty)$. For integer pairs $(a,b)$ put
+\[
+ q=\frac{a+\ph b}{\sqrt\lambda},\qquad
+ r=\sqrt{\lambda/5}\,(a-b/\ph),\qquad
+ c_{ab}(\lambda)=\frac{\beta\,\ee^{-2\pi^2\tau r^2}}{2\pi^2 q^2}
+ \quad(q>0).
+\]
+Define, for $\theta\in\T^2=(\R/\Z)^2$ and real $u$,
+\begin{align*}
+ P_\lambda(\theta,u)&=\sum_{q>0} c_{ab}(\lambda)
+       \cos(2\pi(a\theta_1+b\theta_2+qu)),\\
+ M_\lambda(\theta)&=\max_{u\in\R}\left[P_\lambda(\theta,u)-\tfrac12\beta u^2\right].
+\end{align*}
+Write
+\[
+ v_j=(F_j,F_{j+1}),\quad z_j=p_1v_j+p_2v_{j+1},\qquad
+ \theta_{j,n}=n z_j+d_n v_j\pmod1 .
+\]
+Our main expansion, uniform on the stated range of $\lambda$, is
+\[
+ \boxed{\displaystyle
+ \ell_n=d_n-\frac1\beta-\frac{A(d_n)}{\beta n}
+          +\frac{M_\lambda(\theta_{j,n})}{n}+o(n^{-1}).}
+ \tag{2}
+\]
+
+\subt{Summable domination}
+The limiting coordinates $q,r$ satisfy $|q r|\ge1/\sqrt5$ off the origin by the algebraic norm. The exact pair $(k,m)=a v_j+b v_{j+1}$ is a bijective integer change of basis by the Fibonacci determinant. Put $Q=k/\sqrt n,\ R=\sqrt n(m-\ph k)$. Then
+\[
+ Q=q+o(1),\qquad R=(-1)^j r+o(1)
+\]
+for each fixed pair by Binet's formula. Both coordinate changes and their inverses have uniformly bounded norms. For $k\ge1$ with $|m-\ph k|\le1/2$ we also have $|QR|\ge1/3$ by $|m^2-mk-k^2|\ge1$.
+
+For any $c>0$, $\ee^{-cR^2}/Q^2$ on these pairs is bounded by $K/(1+Q^2+R^2)$ times $\ee^{-cR^2/2}$. In each unit square there are boundedly many lattice points by separation. Hence the tails outside large disks vanish uniformly. The same proof applies to $q,r$, giving continuity of $P_\lambda$ and $M_\lambda$ since maximizing $u$ stays bounded.
+\page{4 \quad Fourier expansion of the rank objective}
+With $\chi(t)=\E\exp(-\ii t(X-e))$, Fourier inversion gives
+\[
+ H_n^\circ(y)=\frac1{2\pi}\int_\R
+       \frac{\ee^{\ii t y}\chi(t)^n}{(\beta+\ii t)^2}\dd t .
+\]
+The integral converges absolutely. Divide it into cells $|t-2\pi k|\le\pi$. If $m$ is nearest to $\ph k$, throughout that cell
+\[
+ |\chi(t)|^n\le\exp[-c n((t-2\pi k)^2+(m-\ph k)^2)] . \tag{3}
+\]
+Indeed $1-|\chi|^2$ dominates a positive multiple of the sum of squared distances of $t,\ph t$ from $2\pi\Z$ using the two terms involving the ground level. The triangle inequality then bounds $|m-\ph k|$ by a constant times the sum of these distances.
+
+\subt{Central cell}
+Uniformly for $|y|\le K\log n$, the $k=0$ term multiplied by $\beta^2\sqrt{2\pi nV}$ is $1+A(y)/n+o(1/n)$. To see this put $t=s/\sqrt n$. After factoring out $\beta^{-2}\exp(-Vs^2/2)$ the remaining exponential has exponent
+\[
+ \frac{\ii[(y-2/\beta)s+\kappa_3 s^3/6]}{\sqrt n}
+ +\frac{\kappa_4s^4/24-s^2/\beta^2}{n}
+ +O\left(\frac{|s|^3+|s|^5}{n^{3/2}}\right)
+\]
+for $|s|\le\log n$ by Taylor expansion of the logarithms. Expanding once more leaves an integrated error $O(n^{-3/2}\log^{12}n)$. Odd terms cancel, and the tails are negligible by (3).
+
+\subt{Other cells}
+For $k\ge1$, after multiplication by $n\beta^2\sqrt{2\pi nV}$, the cell is bounded in modulus by $K\ee^{-cR^2}/Q^2$. Fix $(a,b)$ with $q>0$ so that eventually $k>0$ and $m$ is the nearest integer. Put $t=2\pi k+s/\sqrt n$ and $J=\mathbf1_{X=\ph}$. Then the oscillatory numerator is
+\[
+ \exp\!\left(2\pi\ii[k y+n(kp_1+mp_2)]\right)
+ \exp\!\left[-\Var(sX-2\pi R J)/2\right]+o(1)
+\]
+for bounded $s$, since the residual phase of one draw is $-(sX-2\pi R J)/\sqrt n$ before centering. The neglected factor $\exp(\ii s y/\sqrt n)$ tends uniformly to one. Gaussian tails again permit integration.
+\page{5 \quad Optimizing the rank cutoff}
+In the notation of Section 4, integration in $s$ gives a factor
+\[
+ \sqrt{2\pi/V}\exp(-2\pi^2 R^2 \tau)
+\]
+by completing the square, since $\Var J-\Cov(X,J)^2/V=p_0p_1p_2/V$. Also $n/(\beta+\ii t)^2=-1/(4\pi^2 q^2)+o(1)$ at bounded $s$ for the fixed nonzero mode. Pairing complex conjugates and using Section 3 to sum tails yields, at $y=d_n+u/\sqrt n$ with bounded $u$,
+\[
+ \beta^2\sqrt{2\pi nV}\,H_n^\circ(y)
+ =1+\frac{A(y)}{n}-\frac{\beta}{n}P_\lambda(\theta_{j,n},u)+o(n^{-1}).
+\]
+In fact $ky+n(kp_1+mp_2)$ is $a\theta_{j,n,1}+b\theta_{j,n,2}+Qu$ modulo one. The derivation is uniform in bounded $u$. The summability estimate requires no control of derivatives of $P_\lambda$.
+
+\subt{Localizing the exact maximum}
+Use $\ee^{\beta d_n}=\beta\sqrt{2\pi nV}$. Substitution in the objective of (1) gives
+\begin{align*}
+ y-\ee^{\beta y} H_n^\circ(y)
+ &=
+ d_n-\frac1\beta-\frac{A(d_n)}{\beta n}\\
+ &\quad+\frac1n\left[P_\lambda(\theta_{j,n},u)-\frac{\beta u^2}{2}\right]+o(n^{-1}).
+\end{align*}
+Choose $L$ so large that $\beta L^2/2$ exceeds twice the uniform absolute bound for $P_\lambda$ by one. At both $u=\pm L$ the exact objective is lower than at zero for large $n$. Its concavity in $u$ implies that the maximum is attained on $[-L,L]$. The displayed expansion now proves (2), including possible ties at the optimizing energy.
+
+\subt{Consecutive sizes}
+The derivative in $n$ of $A(d_n)/n$ is $O(n^{-2}\log^2 n)$ and $(d_{n+1}-d_n)v_j=o(1)$. Use (2) at $n,n+1$ with the same $j$ and continuity on the compact parameter range. We obtain
+\[
+ nD_n=M_\lambda(\theta_{j,n})-M_\lambda(\theta_{j,n}+z_j)
+                -\frac1{2\beta}+o(1). \tag{4}
+\]
+Choosing $j$ so that $F_j^2\le n<F_{j+1}^2$ gives $D_n=O(1/n)$. Also $\sum_{n\le N}D_n=\ell_1-\ell_{N+1}=-(\log N)/(2\beta)+O(1)$, forcing infinitely many negative terms.
+\page{6 \quad Averaging inside a size window}
+Take $0<A_0<B_0<\infty$, $N=F_j^2$. On $A_0 N\le n<B_0 N$, the phase $\theta_{j,n}$ becomes uniform modulo one jointly with the macroscopic variable $\lambda=n/N$, in the following sense. For any continuous $h$ on $[A_0,B_0]\times\T^2$,
+\[
+ \frac1N\sum_{A_0N\le n<B_0N}h(n/N,\theta_{j,n})
+ \ \longrightarrow\ \int_{A_0}^{B_0}\!\int_{\T^2} h(\lambda,\theta)\dd\theta\dd\lambda ,
+ \tag{5}
+\]
+where torus measure is uniform of mass one.
+
+\subt{An elementary phase estimate}
+By trigonometric approximation and partitioning the interval it suffices to bound a nonzero Fourier mode $(a,b)$ on any fixed subinterval. With $k=aF_j+bF_{j+1}$ the real phase in turns is
+\[
+ U(t)=t(a,b)\cdot z_j+k d_t .
+\]
+Here $|k|\asymp\sqrt N$ for fixed $(a,b)\ne0$. The derivative varies monotonically by $O(N^{-1/2})$ with $|U''|\asymp N^{-3/2}$. Remove unit steps intersecting the region where $\dist(U',\Z)\le N^{-3/4}$. This costs $O(N^{3/4})$ terms by the second derivative lower bound.
+
+On each remaining interval the increments $\Delta_n=U(n+1)-U(n)$ are monotone and lie in one gap between integers at distance at least $N^{-3/4}$ from either endpoint. The coefficients $(\exp(2\pi\ii\Delta_n)-1)^{-1}$ have both supremum and total variation $O(N^{3/4})$ by the cotangent formula. Multiplying these coefficients by the first differences of $\exp(2\pi\ii U(n))$ and summing by parts proves the same bound for the exponential sum. This proves (5).
+
+\subt{Allowing a slowly indexed phase}
+The conclusion holds with error $o(1)$ for a continuous family $h(\lambda,\theta,z)$ evaluated at $z=z_j$ on both sides, since the family for $z\in\T^2$ is compact in uniform norm. We shall use
+\[
+ h(\lambda,\theta,z)=
+ \left[M_\lambda(\theta)-M_\lambda(\theta+z)-1/(2\beta)\right]_+ .
+\]
+Thus (4) implies that the sum of $(D_n)_+$ over the window equals
+\[
+ \int_{A_0}^{B_0}\int_{\T^2}h(\lambda,\theta,z_j)\dd\theta\frac{\dd\lambda}{\lambda}
+ +o(1). \tag{6}
+\]
+The residual dependence on $z_j$ is crucial.
+\page{7 \quad Repeated excess work}
+\subt{An arithmetic obstruction to decay}
+We have $e\notin\mathbb Q(\ph)$. Indeed, set $x=\ee^{-\beta}, y=x^\ph$. Since $0<e<1$ (see Section 9),
+\[
+ y=\frac{e-(1-e)x}{\ph-e},\qquad
+ 1+x+y=2x^e .
+\]
+If $e=r+s\ph$ with rational $r,s$, then the right side is $2x^r y^s$. Raising to a common positive integer power and clearing denominators gives a nonzero polynomial equation for $x$ over $\mathbb Q(\ph)$. To see it is nontrivial, the affine function $1+x+y$ after substitution has a negative root, different from the roots of $x$ and $y$. Thus both $x,y$ would be algebraic, contradicting the Gelfond--Schneider theorem \cite{GS}.
+
+Write $\|t\|=\dist(t,\Z)$. We claim $\|z_{j,1}\|\ge1/3$ infinitely often. Otherwise the nearest integers to the real representatives $F_jp_1+F_{j+1}p_2$ eventually satisfy the same Fibonacci recurrence, since the three rounding errors have sum of absolute values strictly below one. Their ratios to $F_j$ would tend to an element of $\mathbb Q(\ph)$ by Binet's formula. But the limit is $e$.
+
+\subt{Four modes suffice}
+For $\lambda=9$, $M_9(0)=\sum c_{ab}(9)$ as $u=0$ attains every cosine maximum. Suppose $\|z_1\|\ge1/3$. For any $u$, write $X=z_1+u/3,\ Y=z_2+\ph u/3$. The loss from the maximum at zero is the sum of $\beta u^2/2$ and terms $c_{ab}(9)[1-\cos(2\pi(aX+bY))]$. By Section 9 the coefficients at $(1,0),(0,1),(1,1),(-1,1)$ exceed $.211,.166,.083,.083$ respectively. Their four contributions alone are at least $.377(1-\cos 2\pi X)$ by the cosine addition formula.
+
+If $t=\|X\|\ge1/4$ the loss exceeds $.35$. Otherwise $1-\cos(2\pi X)\ge16t^2$ by the chord bound on sine. Since $|u|\ge3(1/3-t)$ and $\beta>1.49$, the loss is at least
+\[
+ 16(.377)t^2+\frac{9(1.49)}2(1/3-t)^2>.35
+\]
+by minimizing the quadratic. Thus $M_9(0)-M_9(z)>.35>1/(2\beta)$. By compactness the excess over $1/(2\beta)$ stays uniformly positive in fixed neighborhoods of $\lambda=9,\theta=0$ for all these $z$. Equations (4) and (5) now give the claimed positive fractions. The corresponding windows can be taken disjoint by shrinking the interval around nine, so $R_N\to\infty$.
+\page{8 \quad The outstanding orbit average}
+Define the continuous nonnegative function
+\[
+ B(z)=\int_9^{9\ph^2}\!\int_{\T^2}
+ \left[M_\lambda(\theta)-M_\lambda(\theta+z)-1/(2\beta)\right]_+
+                  \dd\theta\,\frac{\dd\lambda}{\lambda}.
+\]
+It vanishes on a neighborhood of zero by uniform continuity. It is strictly positive on $\{\|z_1\|\ge1/3\}$ by Section 7, since one-sided intervals immediately above nine suffice. Take the consecutive blocks $9F_j^2\le n<9F_{j+1}^2$. Their upper endpoint divided by $F_j^2$ tends to $9\ph^2$. By (6) the contribution of one block to $R_N$ is $B(z_j)+o(1)$, using $D_n=O(1/n)$ to change the endpoint.
+
+For $9F_J^2\le N<9F_{J+1}^2$ the last partial block costs $O(1)$ and $\log N=2J\log\ph+O(1)$. Taking $j$ from two onward, we obtain
+\[
+ \boxed{\displaystyle
+ \frac{R_N}{\log N}=
+ \frac{1}{2\log\ph}\frac1J\sum_{j=2}^{J-1} B(z_j)+o(1).}
+\]
+Here $z_{j+1}=(z_{j,2},z_{j,1}+z_{j,2})$ on the torus, with initial value given in Section 3. Equivalently one may use $(F_j e,F_{j+1}e)$ since its distance to $z_j$ tends to zero. Thus the work question is equivalent to convergence of this average with a positive limit.
+
+\subt{What would suffice?}
+If the specified orbit is equidistributed then the answer is affirmative, with limit
+\[
+ \frac1{2\log\ph}\int_{\T^2}B(z)\dd z>0.
+\]
+A proof could also be specific to this observable without establishing full equidistribution. The nondecay argument of Section 7 only yields infinitely many visits. In particular it leaves open the possibility of unbounded gaps with very low average contribution.
+
+The distinction matters physically. The average work per cell approaches $w$ from below. For infinitely many sizes the marginal return of adding one more cell exceeds $w$. The question asks whether the cumulative positive excess has the same logarithmic scale as the net shortfall.
+\page{9 \quad Finite checks and limitations}
+\subt{Four coefficients}
+The script \texttt{verify.py} uses 224-bit Arb intervals. It brackets $\beta$ between $1.491547063706684$ and $1.491547063706685$ by entropy monotonicity, checks $0<e<1$ and substitutes the enclosing interval in Section 3. At $\lambda=9$ the four coefficients of Section 7 are approximately
+\[
+ .21199075,\quad .16642199,\quad .08370296,\quad .08417638
+\]
+in the order used there. The script verifies the strict rational lower bounds directly and checks the quadratic minimum.
+
+\subt{Exact filling of the passive levels}
+At size $n$, the energy $i+j\ph$ has multiplicity $\binom{n}{j}\binom{n-j}{i}$. Given a proposed cutoff pair we sum all lower multiplicities, then fill exactly the remainder at that pair. The verifier requires that the remainder be positive and no larger than its multiplicity. Comparisons use integer signs and squaring in $\mathbb Q(\sqrt5)$. This gives the passive energy as $(a+b\ph)/2^n$ with integer $a,b$. The last interval step determines the sign of $D_n=e+P_n-P_{n+1}$.
+\begin{center}\includegraphics[width=.97\linewidth]{excess.png}\end{center}
+The supplied list certifies 73 positive terms among $1\le n\le320$ and $0.11401546<R_{320}<0.11401548$. The small-size signs are examples only. Larger-size floating-point comparisons in \texttt{direct.py} test the oscillatory expansion with truncated sums at a measured cutoff. They provide no bound on the rate of convergence of the orbit average.
+
+\begin{thebibliography}{2}
+\bibitem{AF} R. Alicki and M. Fannes, \href{https://arxiv.org/abs/1211.1209v2}{Extractable work from ensembles of quantum batteries. Entanglement helps.}, Theorem 3.
+\bibitem{GS} A. Gelfond, \href{https://www.mathnet.ru/eng/im4924}{Sur le septi\`eme probl\`eme de Hilbert}, Izv. Akad. Nauk SSSR, 1934, no.~4, 623--634.
+\end{thebibliography}
+\end{document}
